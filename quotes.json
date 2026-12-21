@@ -1,0 +1,920 @@
+{
+ "app": "sohanhdong-quotes",
+ "version": "2026-12-21",
+ "tags": {
+  "con-so": "Quy tắc có con số",
+  "hanh-dong": "Hành động ngay",
+  "quyet-liet": "Quyết liệt",
+  "bat-dau": "Bắt đầu nhỏ",
+  "thoi-co": "Nắm thời cơ",
+  "kien-nhan": "Kiên nhẫn",
+  "ky-luat": "Kỷ luật",
+  "tap-trung": "Tập trung",
+  "dung-cam": "Vượt nỗi sợ",
+  "hoc-hoi": "Học từ thất bại",
+  "binh-tam": "Bình tâm"
+ },
+ "motifs": [
+  "gauge",
+  "timeline",
+  "watch",
+  "calendar",
+  "stairs",
+  "road",
+  "tree",
+  "door",
+  "loop",
+  "dots",
+  "shadow",
+  "pond",
+  "circles",
+  "think",
+  "ratio",
+  "target",
+  "battery",
+  "boat",
+  "mountain"
+ ],
+ "quotes": [
+  {
+   "id": "q4070",
+   "tags": [
+    "con-so",
+    "hanh-dong"
+   ],
+   "m": "gauge",
+   "t": "Dưới 40% thông tin thì đừng quyết. Trên 70% thì đừng chờ thêm.",
+   "a": "Colin Powell",
+   "s": "Quy tắc 40–70",
+   "p": "Chọn một việc đang treo. Bạn có bao nhiêu % thông tin? Nếu đã quá 40%, đặt ngày quyết ngay."
+  },
+  {
+   "id": "qcost",
+   "tags": [
+    "con-so",
+    "dung-cam"
+   ],
+   "m": "timeline",
+   "t": "Đừng chỉ hỏi làm thì rủi ro gì. Hãy viết ra cái giá của việc không làm sau 6 tháng, 1 năm, 3 năm.",
+   "a": "Tim Ferriss",
+   "s": "Fear-setting",
+   "p": "Viết ba dòng: nếu không làm, sau 6 tháng, 1 năm, 3 năm mình mất gì?"
+  },
+  {
+   "id": "q2min",
+   "tags": [
+    "con-so",
+    "hanh-dong",
+    "bat-dau"
+   ],
+   "m": "watch",
+   "t": "Việc gì làm xong trong 2 phút thì làm ngay, đừng ghi vào danh sách.",
+   "a": "David Allen",
+   "s": "Getting Things Done",
+   "p": "Tìm một việc 2 phút đang bị hoãn và làm nó trước khi đóng app.",
+   "g": {
+    "l": "2:00",
+    "u": "phút",
+    "f": 0.33
+   }
+  },
+  {
+   "id": "q5s",
+   "tags": [
+    "con-so",
+    "hanh-dong",
+    "dung-cam"
+   ],
+   "m": "watch",
+   "t": "Có ý định hành động thì đếm 5-4-3-2-1 rồi làm, trước khi não kịp tìm lý do trì hoãn.",
+   "a": "Mel Robbins",
+   "s": "The 5 Second Rule",
+   "p": "Bấm Đếm 5 giây, rồi bắt tay vào việc bạn đang né.",
+   "g": {
+    "l": "5",
+    "u": "giây",
+    "f": 1
+   }
+  },
+  {
+   "id": "qdead",
+   "tags": [
+    "con-so",
+    "ky-luat",
+    "quyet-liet"
+   ],
+   "m": "calendar",
+   "t": "Việc cần suy nghĩ nào cũng phải có hạn chót. Đến hạn là quyết, đủ thông tin hay chưa.",
+   "a": "Đặt hạn chót cho suy nghĩ",
+   "s": "Theo định luật Parkinson",
+   "p": "Mở một thẻ Quyết định và đặt hạn chót suy nghĩ cho việc đang treo lâu nhất."
+  },
+  {
+   "id": "q70b",
+   "tags": [
+    "con-so",
+    "quyet-liet",
+    "thoi-co"
+   ],
+   "m": "gauge",
+   "t": "Phần lớn quyết định nên đưa ra khi có khoảng 70% thông tin bạn muốn. Chờ đến 90% thường là đã chậm.",
+   "a": "Jeff Bezos",
+   "s": "Thư gửi cổ đông Amazon, 2016",
+   "p": "Việc nào bạn đang chờ đủ 90%? Quyết nó ở mức 70%."
+  },
+  {
+   "id": "q2h",
+   "tags": [
+    "con-so",
+    "bat-dau",
+    "ky-luat"
+   ],
+   "m": "watch",
+   "t": "Thói quen mới nên bắt đầu bằng phiên bản chỉ mất 2 phút.",
+   "a": "James Clear",
+   "s": "Atomic Habits",
+   "p": "Thu nhỏ một việc lớn thành phiên bản 2 phút và làm đúng phiên bản đó hôm nay.",
+   "g": {
+    "l": "2:00",
+    "u": "phút",
+    "f": 0.33
+   }
+  },
+  {
+   "id": "q2x",
+   "tags": [
+    "con-so",
+    "quyet-liet"
+   ],
+   "m": "think",
+   "t": "Nghĩ hai lần là đủ rồi.",
+   "a": "Khổng Tử",
+   "s": "Luận Ngữ: “Tái, tư khả hĩ”",
+   "p": "Với việc đang cân nhắc: đã nghĩ hai lần chưa? Lần thứ ba thì hành động."
+  },
+  {
+   "id": "qhalf",
+   "tags": [
+    "con-so",
+    "bat-dau"
+   ],
+   "m": "ratio",
+   "t": "Bắt đầu là đã xong một nửa.",
+   "a": "Horace",
+   "s": "Thư tín, quyển 1",
+   "p": "Việc khó nhất hôm nay: chỉ cần làm phần mở đầu.",
+   "g": {
+    "a": 50,
+    "b": 50,
+    "la": "đã bắt đầu",
+    "lb": "phần còn lại"
+   }
+  },
+  {
+   "id": "q8020",
+   "tags": [
+    "con-so",
+    "tap-trung"
+   ],
+   "m": "ratio",
+   "t": "Khoảng 80% kết quả đến từ 20% nỗ lực.",
+   "a": "Nguyên lý Pareto",
+   "s": "Vilfredo Pareto, Joseph Juran",
+   "p": "Gạch ra 20% việc tạo nhiều kết quả nhất tuần này và làm chúng trước.",
+   "g": {
+    "a": 20,
+    "b": 80,
+    "la": "20% nỗ lực",
+    "lb": "80% kết quả"
+   }
+  },
+  {
+   "id": "q100",
+   "tags": [
+    "con-so",
+    "dung-cam",
+    "thoi-co"
+   ],
+   "m": "target",
+   "t": "Bạn bỏ lỡ 100% những cú sút mà bạn không thực hiện.",
+   "a": "Wayne Gretzky",
+   "s": "Huyền thoại khúc côn cầu",
+   "p": "Cú sút nào bạn đang không dám thực hiện? Sút một lần hôm nay.",
+   "g": {
+    "l": "100%"
+   }
+  },
+  {
+   "id": "q40g",
+   "tags": [
+    "con-so",
+    "quyet-liet",
+    "ky-luat"
+   ],
+   "m": "battery",
+   "t": "Khi bạn nghĩ mình đã kiệt sức, thật ra bạn mới dùng khoảng 40% khả năng.",
+   "a": "David Goggins",
+   "s": "Quy tắc 40%, sách Can’t Hurt Me",
+   "p": "Lúc muốn dừng hôm nay, làm thêm đúng một lượt nữa."
+  },
+  {
+   "id": "q25",
+   "tags": [
+    "con-so",
+    "tap-trung",
+    "ky-luat"
+   ],
+   "m": "watch",
+   "t": "Làm tập trung 25 phút, nghỉ 5 phút. Cứ thế lặp lại.",
+   "a": "Francesco Cirillo",
+   "s": "Kỹ thuật Pomodoro",
+   "p": "Bật 25 phút cho việc quan trọng nhất, tắt hết thông báo.",
+   "g": {
+    "l": "25",
+    "u": "phút",
+    "f": 0.42
+   }
+  },
+  {
+   "id": "q7f8",
+   "tags": [
+    "con-so",
+    "hoc-hoi",
+    "kien-nhan"
+   ],
+   "m": "stairs",
+   "t": "Ngã bảy lần, đứng dậy tám lần.",
+   "a": "Ngạn ngữ Nhật Bản",
+   "s": "",
+   "p": "Một thất bại gần đây: bước đứng dậy tiếp theo là gì?"
+  },
+  {
+   "id": "q10k",
+   "tags": [
+    "con-so",
+    "ky-luat",
+    "kien-nhan"
+   ],
+   "m": "target",
+   "t": "Tôi không sợ người luyện 10.000 cú đá một lần. Tôi sợ người luyện một cú đá 10.000 lần.",
+   "a": "Lý Tiểu Long",
+   "s": "Thường được gán cho",
+   "p": "Chọn một kỹ năng và luyện đúng nó thêm một lần hôm nay.",
+   "g": {
+    "l": "10.000"
+   }
+  },
+  {
+   "id": "q100t",
+   "tags": [
+    "con-so",
+    "hoc-hoi",
+    "thoi-co"
+   ],
+   "m": "circles",
+   "t": "Biết người biết ta, trăm trận không nguy.",
+   "a": "Tôn Tử",
+   "s": "Binh pháp, thiên Mưu công",
+   "p": "Trước việc lớn sắp tới: viết 3 dòng về mình và 3 dòng về đối phương hoặc thị trường."
+  },
+  {
+   "id": "q10000e",
+   "tags": [
+    "con-so",
+    "hoc-hoi",
+    "dung-cam"
+   ],
+   "m": "dots",
+   "t": "Tôi không thất bại. Tôi chỉ tìm ra 10.000 cách không hiệu quả.",
+   "a": "Thomas Edison",
+   "s": "Thường được gán cho",
+   "p": "Ghi lại một cách vừa không hiệu quả, và thử cách tiếp theo."
+  },
+  {
+   "id": "qbuf",
+   "tags": [
+    "con-so",
+    "ky-luat"
+   ],
+   "m": "think",
+   "t": "Quy tắc số 1: đừng bao giờ để mất tiền. Quy tắc số 2: đừng quên quy tắc số 1.",
+   "a": "Warren Buffett",
+   "s": "",
+   "p": "Trước một khoản chi lớn: viết ra điều tệ nhất có thể xảy ra."
+  },
+  {
+   "id": "qdalio",
+   "tags": [
+    "con-so",
+    "hoc-hoi"
+   ],
+   "m": "ratio",
+   "t": "Đau + Suy ngẫm = Tiến bộ.",
+   "a": "Ray Dalio",
+   "s": "Principles",
+   "p": "Một chuyện làm bạn đau gần đây: viết ra bài học rút được.",
+   "g": {
+    "a": 50,
+    "b": 50,
+    "la": "đau",
+    "lb": "suy ngẫm"
+   }
+  },
+  {
+   "id": "qlao",
+   "tags": [
+    "bat-dau",
+    "hanh-dong"
+   ],
+   "m": "stairs",
+   "t": "Hành trình ngàn dặm bắt đầu từ một bước chân.",
+   "a": "Lão Tử",
+   "s": "Đạo Đức Kinh",
+   "p": "Bước đầu tiên của việc lớn nhất bạn đang ấp ủ là gì?"
+  },
+  {
+   "id": "qtuan",
+   "tags": [
+    "bat-dau",
+    "kien-nhan"
+   ],
+   "m": "stairs",
+   "t": "Không tích từng bước nhỏ thì không thể đi tới ngàn dặm.",
+   "a": "Tuân Tử",
+   "s": "Khuyến học",
+   "p": "Hôm nay đặt thêm một bước nhỏ vào việc dài hạn của bạn."
+  },
+  {
+   "id": "qmlk",
+   "tags": [
+    "bat-dau",
+    "dung-cam"
+   ],
+   "m": "stairs",
+   "t": "Cứ bước bậc đầu tiên. Bạn không cần nhìn thấy cả cầu thang.",
+   "a": "Martin Luther King Jr.",
+   "s": "",
+   "p": "Viết ra đúng một bậc tiếp theo, không cần nghĩ bậc sau."
+  },
+  {
+   "id": "qvdm",
+   "tags": [
+    "hanh-dong"
+   ],
+   "m": "think",
+   "t": "Biết mà không làm thì chỉ là chưa biết.",
+   "a": "Vương Dương Minh",
+   "s": "Truyền tập lục, tri hành hợp nhất",
+   "p": "Điều bạn đã biết từ lâu mà chưa làm là gì? Làm một phần hôm nay."
+  },
+  {
+   "id": "qmar",
+   "tags": [
+    "hanh-dong",
+    "ky-luat"
+   ],
+   "m": "circles",
+   "t": "Đừng mất thêm thời gian bàn xem người tốt phải thế nào. Hãy là người đó.",
+   "a": "Marcus Aurelius",
+   "s": "Suy tưởng, quyển 10",
+   "p": "Thôi bàn về con người bạn muốn trở thành, làm một việc của người đó."
+  },
+  {
+   "id": "qear",
+   "tags": [
+    "hanh-dong"
+   ],
+   "m": "stairs",
+   "t": "Cách hiệu quả nhất để làm một việc là bắt tay vào làm.",
+   "a": "Amelia Earhart",
+   "s": "Thường được gán cho",
+   "p": "Mở việc đang hoãn ra và làm 2 phút đầu."
+  },
+  {
+   "id": "qtt",
+   "tags": [
+    "hanh-dong",
+    "thoi-co"
+   ],
+   "m": "loop",
+   "t": "Chỉ nghe nói đánh nhanh dù vụng mà thắng, chưa thấy ai khéo mà kéo dài lại thành công.",
+   "a": "Tôn Tử",
+   "s": "Binh pháp, thiên Tác chiến",
+   "p": "Làm một bản vụng nhưng nhanh cho việc đang chờ hoàn hảo."
+  },
+  {
+   "id": "qvol",
+   "tags": [
+    "hanh-dong",
+    "bat-dau"
+   ],
+   "m": "stairs",
+   "t": "Cái hoàn hảo là kẻ thù của cái tốt.",
+   "a": "Voltaire",
+   "s": "",
+   "p": "Việc nào đã đủ tốt để gửi đi hôm nay?"
+  },
+  {
+   "id": "qhof",
+   "tags": [
+    "hanh-dong",
+    "dung-cam"
+   ],
+   "m": "stairs",
+   "t": "Nếu không thấy ngượng với phiên bản đầu tiên, bạn đã ra mắt quá muộn.",
+   "a": "Reid Hoffman",
+   "s": "Nhà sáng lập LinkedIn",
+   "p": "Đưa phiên bản đầu, dù còn thô, cho một người xem hôm nay."
+  },
+  {
+   "id": "qpat",
+   "tags": [
+    "hanh-dong",
+    "quyet-liet"
+   ],
+   "m": "loop",
+   "t": "Một kế hoạch tốt làm ngay hôm nay hơn một kế hoạch hoàn hảo để tuần sau.",
+   "a": "Tướng George Patton",
+   "s": "",
+   "p": "Kế hoạch nào đã đủ tốt để làm ngay hôm nay?"
+  },
+  {
+   "id": "qooda",
+   "tags": [
+    "hanh-dong",
+    "thoi-co"
+   ],
+   "m": "loop",
+   "t": "Bên thắng là bên quay vòng quan sát, định hướng, quyết định, hành động nhanh hơn.",
+   "a": "John Boyd",
+   "s": "Vòng lặp OODA",
+   "p": "Rút ngắn một vòng: làm thử nhỏ, xem kết quả, điều chỉnh trong ngày."
+  },
+  {
+   "id": "qkai",
+   "tags": [
+    "bat-dau"
+   ],
+   "m": "stairs",
+   "t": "Nếu một việc khiến bạn ngại, bước đó còn quá to. Chia nhỏ đến mức dễ đến buồn cười.",
+   "a": "Robert Maurer",
+   "s": "One Small Step Can Change Your Life",
+   "p": "Chia việc bạn ngại nhất thành một bước dễ đến buồn cười."
+  },
+  {
+   "id": "qeis",
+   "tags": [
+    "hanh-dong",
+    "kien-nhan"
+   ],
+   "m": "calendar",
+   "t": "Kế hoạch chẳng là gì, việc lập kế hoạch mới là tất cả.",
+   "a": "Dwight D. Eisenhower",
+   "s": "Phát biểu năm 1957",
+   "p": "Dành 10 phút lên kế hoạch tuần, rồi bắt tay vào việc đầu tiên."
+  },
+  {
+   "id": "qtys",
+   "tags": [
+    "hanh-dong",
+    "quyet-liet"
+   ],
+   "m": "shadow",
+   "t": "Ai cũng có kế hoạch, cho đến khi bị đấm vào mặt.",
+   "a": "Mike Tyson",
+   "s": "Phỏng vấn năm 1987",
+   "p": "Kế hoạch nào của bạn cần thử ngay ngoài đời để biết nó có đứng vững không?"
+  },
+  {
+   "id": "qphu",
+   "tags": [
+    "quyet-liet",
+    "dung-cam"
+   ],
+   "m": "boat",
+   "t": "Đập nồi, dìm thuyền: cắt đường lui để chỉ còn đường tiến.",
+   "a": "Hạng Vũ",
+   "s": "Sử ký, Hạng Vũ bản kỷ",
+   "p": "Đường lui nào đang khiến bạn chần chừ? Cắt bớt một cái hôm nay."
+  },
+  {
+   "id": "qbt",
+   "tags": [
+    "quyet-liet",
+    "dung-cam"
+   ],
+   "m": "boat",
+   "t": "Bày trận quay lưng ra sông, đặt quân vào chỗ chết để quân liều mình mà thắng.",
+   "a": "Hàn Tín",
+   "s": "Sử ký, Hoài Âm hầu liệt truyện",
+   "p": "Đặt một cam kết không thể rút lại cho mục tiêu quan trọng nhất."
+  },
+  {
+   "id": "qalea",
+   "tags": [
+    "quyet-liet"
+   ],
+   "m": "boat",
+   "t": "Con xúc xắc đã được gieo.",
+   "a": "Julius Caesar",
+   "s": "Khi vượt sông Rubicon, theo Suetonius",
+   "p": "Quyết định nào bạn đã chọn rồi? Thôi nhìn lại, đi tiếp."
+  },
+  {
+   "id": "qthd",
+   "tags": [
+    "quyet-liet",
+    "dung-cam"
+   ],
+   "m": "shadow",
+   "t": "Bệ hạ chém đầu thần trước rồi hãy hàng.",
+   "a": "Trần Hưng Đạo",
+   "s": "Đại Việt sử ký toàn thư",
+   "p": "Điều gì bạn quyết không nhượng bộ trong giai đoạn này? Viết ra một dòng."
+  },
+  {
+   "id": "qltk",
+   "tags": [
+    "quyet-liet",
+    "thoi-co"
+   ],
+   "m": "loop",
+   "t": "Ngồi yên đợi giặc không bằng đem quân ra trước để chặn mũi nhọn.",
+   "a": "Lý Thường Kiệt",
+   "s": "Đại Việt sử ký toàn thư",
+   "p": "Rủi ro nào bạn có thể chủ động xử lý trước, thay vì chờ nó tới?"
+  },
+  {
+   "id": "qcd",
+   "tags": [
+    "quyet-liet",
+    "ky-luat"
+   ],
+   "m": "think",
+   "t": "Ai ơi đã quyết thì hành, đã đan thì lận tròn vành mới thôi.",
+   "a": "Ca dao Việt Nam",
+   "s": "",
+   "p": "Việc đã quyết mà đang làm dở: hoàn thành thêm một phần hôm nay."
+  },
+  {
+   "id": "qnap",
+   "tags": [
+    "quyet-liet",
+    "hanh-dong"
+   ],
+   "m": "door",
+   "t": "Hãy dành thời gian để cân nhắc, nhưng khi đã đến lúc hành động thì thôi suy nghĩ và tiến lên.",
+   "a": "Napoléon Bonaparte",
+   "s": "Thường được gán cho",
+   "p": "Việc nào đã qua thời cân nhắc? Hôm nay là lúc tiến lên."
+  },
+  {
+   "id": "qfeng",
+   "tags": [
+    "quyet-liet",
+    "thoi-co"
+   ],
+   "m": "loop",
+   "t": "Nhanh như gió, lặng như rừng, xâm lược như lửa, vững như núi.",
+   "a": "Tôn Tử",
+   "s": "Binh pháp, thiên Quân tranh",
+   "p": "Việc nào cần nhanh như gió hôm nay?"
+  },
+  {
+   "id": "qdc",
+   "tags": [
+    "quyet-liet"
+   ],
+   "m": "door",
+   "t": "Có thể không đồng ý, nhưng đã chốt thì cam kết làm hết sức.",
+   "a": "Jeff Bezos",
+   "s": "Thư gửi cổ đông Amazon, 2016",
+   "p": "Một quyết định chung bạn còn lăn tăn: chốt cam kết và làm."
+  },
+  {
+   "id": "qarena",
+   "tags": [
+    "quyet-liet",
+    "dung-cam"
+   ],
+   "m": "road",
+   "t": "Vinh quang thuộc về người thực sự ở trong đấu trường, mặt lấm bụi, mồ hôi và máu.",
+   "a": "Theodore Roosevelt",
+   "s": "Diễn văn “Người trong đấu trường”, 1910",
+   "p": "Bước vào đấu trường của bạn hôm nay, đừng chỉ đứng ngoài bình luận."
+  },
+  {
+   "id": "qdoor",
+   "tags": [
+    "quyet-liet",
+    "hanh-dong"
+   ],
+   "m": "door",
+   "t": "Phần lớn quyết định là cửa hai chiều: sai thì quay lại được. Với chúng, hãy quyết nhanh.",
+   "a": "Jeff Bezos",
+   "s": "Thư gửi cổ đông Amazon, 2015",
+   "p": "Việc đang treo là cửa một chiều hay hai chiều? Nếu hai chiều, quyết hôm nay."
+  },
+  {
+   "id": "qtrau",
+   "tags": [
+    "thoi-co",
+    "hanh-dong"
+   ],
+   "m": "pond",
+   "t": "Trâu chậm uống nước đục.",
+   "a": "Tục ngữ Việt Nam",
+   "s": "",
+   "p": "Cơ hội nào bạn đang sợ chậm chân? Bước đầu để giành lấy nó là gì?"
+  },
+  {
+   "id": "qtree",
+   "tags": [
+    "thoi-co",
+    "bat-dau"
+   ],
+   "m": "tree",
+   "t": "Lúc tốt nhất để trồng cây là 20 năm trước. Lúc tốt thứ hai là bây giờ.",
+   "a": "Ngạn ngữ",
+   "s": "",
+   "p": "Việc nào bạn ước đã bắt đầu từ lâu? Bắt đầu phiên bản nhỏ của nó hôm nay."
+  },
+  {
+   "id": "qcarpe",
+   "tags": [
+    "thoi-co"
+   ],
+   "m": "tree",
+   "t": "Hãy nắm lấy ngày hôm nay, và đừng tin nhiều vào ngày mai.",
+   "a": "Horace",
+   "s": "Thi ca, quyển 1",
+   "p": "Việc gì bạn định để ngày mai mà làm được ngay hôm nay?"
+  },
+  {
+   "id": "qsen1",
+   "tags": [
+    "thoi-co",
+    "ky-luat"
+   ],
+   "m": "calendar",
+   "t": "Trong khi ta trì hoãn, cuộc đời trôi qua.",
+   "a": "Seneca",
+   "s": "Thư gửi Lucilius, thư 1",
+   "p": "Gạch tên một việc bạn đã hoãn quá lâu bằng cách làm nó."
+  },
+  {
+   "id": "qreg",
+   "tags": [
+    "thoi-co",
+    "dung-cam"
+   ],
+   "m": "road",
+   "t": "Hãy tưởng tượng mình 80 tuổi nhìn lại: đã thử mà thất bại, hay chưa từng thử, điều nào khiến mình tiếc hơn?",
+   "a": "Jeff Bezos",
+   "s": "Khung giảm thiểu hối tiếc",
+   "p": "Hỏi câu 80 tuổi cho một việc bạn đang do dự."
+  },
+  {
+   "id": "qsen",
+   "tags": [
+    "dung-cam",
+    "binh-tam"
+   ],
+   "m": "shadow",
+   "t": "Ta thường khổ trong tưởng tượng nhiều hơn ngoài đời thực.",
+   "a": "Seneca",
+   "s": "Thư gửi Lucilius, thư 13",
+   "p": "Viết ra nỗi lo lớn nhất hôm nay. Nó đang xảy ra thật, hay mới chỉ trong đầu?"
+  },
+  {
+   "id": "qham",
+   "tags": [
+    "dung-cam"
+   ],
+   "m": "shadow",
+   "t": "Quyết tâm vốn tươi tắn bị nhuốm màu nhợt nhạt của suy tư mà héo đi.",
+   "a": "Shakespeare",
+   "s": "Hamlet",
+   "p": "Quyết tâm nào đang héo vì nghĩ quá lâu? Làm một việc nhỏ cho nó ngay."
+  },
+  {
+   "id": "qobs",
+   "tags": [
+    "dung-cam",
+    "hoc-hoi"
+   ],
+   "m": "road",
+   "t": "Trở ngại cho hành động lại thúc đẩy hành động. Cái chắn đường trở thành con đường.",
+   "a": "Marcus Aurelius",
+   "s": "Suy tưởng, quyển 5",
+   "p": "Trở ngại lớn nhất tuần này có thể biến thành bước đi nào?"
+  },
+  {
+   "id": "qepi",
+   "tags": [
+    "binh-tam"
+   ],
+   "m": "circles",
+   "t": "Có những việc tùy thuộc ta, và có những việc không tùy thuộc ta.",
+   "a": "Epictetus",
+   "s": "Cẩm nang (Enchiridion)",
+   "p": "Trong nỗi lo hôm nay, phần nào là việc của mình? Làm phần đó."
+  },
+  {
+   "id": "qlaod",
+   "tags": [
+    "binh-tam"
+   ],
+   "m": "circles",
+   "t": "Biết đủ thì không nhục, biết dừng thì không nguy.",
+   "a": "Lão Tử",
+   "s": "Đạo Đức Kinh, chương 44",
+   "p": "Việc nào bạn nên dừng lại để dồn sức cho việc chính?"
+  },
+  {
+   "id": "qfey",
+   "tags": [
+    "binh-tam",
+    "hoc-hoi"
+   ],
+   "m": "think",
+   "t": "Nguyên tắc đầu tiên là không được tự lừa mình, mà mình lại là người dễ bị lừa nhất.",
+   "a": "Richard Feynman",
+   "s": "Diễn văn năm 1974",
+   "p": "Một niềm tin của bạn về dự án: bằng chứng nào cho thấy nó đúng?"
+  },
+  {
+   "id": "qkie",
+   "tags": [
+    "hoc-hoi",
+    "hanh-dong"
+   ],
+   "m": "dots",
+   "t": "Cuộc đời chỉ hiểu được khi nhìn lại, nhưng phải sống bằng cách tiến về phía trước.",
+   "a": "Søren Kierkegaard",
+   "s": "",
+   "p": "Bạn đang chờ hiểu hết mới đi? Đi một bước để hiểu thêm."
+  },
+  {
+   "id": "qjob",
+   "tags": [
+    "hoc-hoi",
+    "dung-cam"
+   ],
+   "m": "dots",
+   "t": "Không thể nối các điểm khi nhìn về phía trước, chỉ nối được khi nhìn lại.",
+   "a": "Steve Jobs",
+   "s": "Diễn văn Stanford, 2005",
+   "p": "Chọn một điểm để đặt xuống hôm nay, không cần biết nó nối vào đâu."
+  },
+  {
+   "id": "qbec",
+   "tags": [
+    "hoc-hoi",
+    "kien-nhan"
+   ],
+   "m": "stairs",
+   "t": "Thử lần nữa. Thất bại lần nữa. Thất bại tốt hơn.",
+   "a": "Samuel Beckett",
+   "s": "Worstward Ho",
+   "p": "Thử lại việc vừa hỏng, lần này đổi một chi tiết."
+  },
+  {
+   "id": "qkeo",
+   "tags": [
+    "hoc-hoi"
+   ],
+   "m": "loop",
+   "t": "Thua keo này, bày keo khác.",
+   "a": "Tục ngữ Việt Nam",
+   "s": "",
+   "p": "Cách làm nào vừa không hiệu quả? Bày một cách khác ngay tuần này."
+  },
+  {
+   "id": "qmun",
+   "tags": [
+    "hoc-hoi",
+    "binh-tam"
+   ],
+   "m": "think",
+   "t": "Đảo ngược, luôn luôn đảo ngược.",
+   "a": "Charlie Munger",
+   "s": "Mượn lời nhà toán học Jacobi",
+   "p": "Thay vì hỏi làm sao để thành công, hỏi điều gì chắc chắn làm mình thất bại, rồi tránh nó."
+  },
+  {
+   "id": "qmol",
+   "tags": [
+    "hoc-hoi",
+    "hanh-dong"
+   ],
+   "m": "road",
+   "t": "Không kế hoạch nào giữ nguyên được sau lần chạm trán đầu tiên với đối thủ.",
+   "a": "Helmuth von Moltke",
+   "s": "Diễn giải từ bài viết năm 1871",
+   "p": "Đưa kế hoạch ra thử thật sớm, rồi sửa theo thực tế."
+  },
+  {
+   "id": "qmai",
+   "tags": [
+    "kien-nhan",
+    "ky-luat"
+   ],
+   "m": "mountain",
+   "t": "Có công mài sắt, có ngày nên kim.",
+   "a": "Tục ngữ Việt Nam",
+   "s": "",
+   "p": "Việc dài hơi nào bạn cần đều đặn thêm một chút hôm nay?"
+  },
+  {
+   "id": "qdtbd",
+   "tags": [
+    "kien-nhan"
+   ],
+   "m": "mountain",
+   "t": "Muốn nhanh thì không tới được, ham lợi nhỏ thì không thành việc lớn.",
+   "a": "Khổng Tử",
+   "s": "Luận Ngữ, thiên Tử Lộ: “Dục tốc bất đạt”",
+   "p": "Việc nào bạn đang vội đến mức làm ẩu? Chậm lại một nhịp."
+  },
+  {
+   "id": "qpar",
+   "tags": [
+    "ky-luat",
+    "tap-trung"
+   ],
+   "m": "calendar",
+   "t": "Công việc phình ra cho vừa thời gian được dành cho nó.",
+   "a": "C. Northcote Parkinson",
+   "s": "Định luật Parkinson, 1955",
+   "p": "Đặt thời hạn ngắn hơn một nửa cho việc đang làm."
+  },
+  {
+   "id": "qseneca71",
+   "tags": [
+    "tap-trung"
+   ],
+   "m": "target",
+   "t": "Không có cơn gió nào thuận cho người không biết mình đi đâu.",
+   "a": "Seneca",
+   "s": "Thư gửi Lucilius, thư 71",
+   "p": "Viết một câu: đích đến của giai đoạn này là gì?",
+   "g": {
+    "l": "đích"
+   }
+  },
+  {
+   "id": "qcov",
+   "tags": [
+    "tap-trung"
+   ],
+   "m": "target",
+   "t": "Hãy bắt đầu với đích đến trong đầu.",
+   "a": "Stephen Covey",
+   "s": "7 thói quen của người thành đạt",
+   "p": "Trước khi làm việc hôm nay, viết kết quả bạn muốn có lúc cuối ngày.",
+   "g": {
+    "l": "đích"
+   }
+  },
+  {
+   "id": "qbuf2",
+   "tags": [
+    "tap-trung",
+    "quyet-liet"
+   ],
+   "m": "target",
+   "t": "Người rất thành công nói không với gần như mọi thứ.",
+   "a": "Warren Buffett",
+   "s": "Thường được gán cho",
+   "p": "Nói không với một việc làm bạn xao nhãng tuần này.",
+   "g": {
+    "l": "không"
+   }
+  },
+  {
+   "id": "qeis2",
+   "tags": [
+    "tap-trung",
+    "binh-tam"
+   ],
+   "m": "circles",
+   "t": "Việc quan trọng hiếm khi khẩn cấp, việc khẩn cấp hiếm khi quan trọng.",
+   "a": "Dwight D. Eisenhower",
+   "s": "Phát biểu năm 1954",
+   "p": "Chọn một việc quan trọng nhưng không gấp và làm nó trước."
+  },
+  {
+   "id": "qdoc",
+   "tags": [
+    "kien-nhan",
+    "bat-dau"
+   ],
+   "m": "road",
+   "t": "Như lái xe đêm trong sương mù: đèn pha chỉ soi vài chục mét, nhưng cứ thế vẫn đi hết cả chặng đường.",
+   "a": "E.L. Doctorow",
+   "s": "Nói về nghề viết",
+   "p": "Vài chục mét trước mặt bạn hôm nay là gì? Chỉ cần đi hết đoạn đó."
+  }
+ ]
+}

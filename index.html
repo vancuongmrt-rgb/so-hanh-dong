@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://www.googleapis.com https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Sổ hành động</title>
+<meta name="theme-color" content="#e44a20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sổ hành động">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:"BVP";font-weight:400;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"BVP";font-weight:500;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-500-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"BVP";font-weight:700;font-display:swap;src:url(fonts/be-vietnam-pro-vietnamese-700-normal.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"BVP";font-weight:400;font-display:swap;src:url(fonts/be-vietnam-pro-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"BVP";font-weight:500;font-display:swap;src:url(fonts/be-vietnam-pro-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"BVP";font-weight:700;font-display:swap;src:url(fonts/be-vietnam-pro-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121110);--ink:light-dark(#151413,#f2eee8);--mut:light-dark(#5f5b56,#a8a199);--line:light-dark(#e7e2db,#2d2a26);--card:light-dark(#f6f3ee,#1b1917);--band:light-dark(#e44a20,#b83b1a);--y:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "BVP",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-block:clamp(22px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid currentColor;background:none;cursor:pointer;font-weight:500}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+label{display:block;font-weight:500;font-size:15px;margin:16px 0 6px}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+input[type=text],input[type=password],input[type=date],input[type=search],textarea,select{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{min-height:110px;resize:vertical}
+.err{color:var(--band);font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--bg);border-color:var(--line);min-height:40px;font-size:15px}
+.chips button[aria-pressed=true],.chips button[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed=true]::before,.chips button[aria-checked=true]::before{content:"✓ "}
+.save,.pri{background:var(--band);border-color:var(--band);color:#fff}
+.tag{background:var(--y);color:#151413;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scr{min-height:100vh;min-height:100dvh;background:var(--band);color:#fff;display:grid;place-items:center;padding:24px 16px}
+.scr :focus-visible{outline-color:#fff}
+.lk{width:min(100%,460px);background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.lk :focus-visible{outline-color:var(--ink)}
+.lk h1{font-size:clamp(26px,5vw,34px);margin:10px 0 6px}
+.lk .logo{width:64px;height:64px;border-radius:16px;display:block}
+.lk .big{width:100%;min-height:52px;font-size:17px;margin-top:16px}
+.lk form{margin-top:6px}
+.lk form button{width:100%;margin-top:10px}
+.lk details{margin-top:18px}
+.lk summary{cursor:pointer;color:var(--mut);min-height:44px;display:flex;align-items:center}
+.code{font-size:clamp(20px,5vw,26px);font-weight:700;letter-spacing:.04em;background:var(--card);border-radius:12px;padding:14px;text-align:center;font-variant-numeric:tabular-nums;word-spacing:.2em;user-select:all}
+.steps{margin:14px 0 0;padding:0;list-style:none}
+.steps>li{border-top:1px solid var(--line);padding:14px 0}
+.steps b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);margin-right:8px;font-size:14px}
+.ok{color:#1f7a45;font-weight:700}
+</style>
+
+<section id="boot" class="scr"><p>Đang mở Sổ hành động…</p></section>
+
+<section id="lock" class="scr" hidden aria-label="Mở khóa">
+  <div class="lk">
+    <img class="logo" src="icon-192.png" alt="">
+    <h1>Sổ hành động</h1>
+    <p id="lkmsg">Sổ đang khóa. Dữ liệu được mã hóa trên máy này và trên Drive.</p>
+    <button id="bfid" class="pri big" hidden>Mở bằng Face ID</button>
+    <form id="fpw">
+      <label for="lpw">Mật khẩu</label>
+      <input type="password" id="lpw" autocomplete="current-password" enterkeyhint="go">
+      <button type="submit" id="bpw">Mở khóa</button>
+    </form>
+    <details>
+      <summary>Quên mật khẩu? Dùng mã khôi phục</summary>
+      <form id="frc">
+        <label for="lrc">Mã khôi phục</label>
+        <input type="text" id="lrc" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX">
+        <button type="submit">Mở bằng mã khôi phục</button>
+      </form>
+    </details>
+    <p id="lkerr" class="err" role="alert"></p>
+  </div>
+</section>
+
+<section id="setup" class="scr" hidden aria-label="Thiết lập">
+  <div class="lk">
+    <img class="logo" src="icon-192.png" alt="">
+    <h1>Thiết lập Sổ hành động</h1>
+    <p>Mọi thứ bạn ghi được mã hóa ngay trên máy trước khi gửi lên Google Drive. Chỉ người biết mật khẩu, có Face ID hoặc mã khôi phục mới đọc được.</p>
+    <ol class="steps">
+      <li id="st1">
+        <p><b class="n">1</b><b>Kết nối Google Drive</b></p>
+        <div id="cidw" hidden>
+          <label for="cid">Google Client ID</label>
+          <input type="text" id="cid" autocomplete="off" spellcheck="false" placeholder="....apps.googleusercontent.com">
+          <p class="hint">Lấy ở bước 2 trong hướng dẫn cài đặt. Bạn cũng có thể điền sẵn vào file config.js.</p>
+        </div>
+        <button id="bgo" class="pri big">Kết nối Google Drive</button>
+        <p id="st1m" class="hint"></p>
+      </li>
+      <li id="st2" hidden>
+        <p><b class="n">2</b><b>Tạo sổ mã hóa mới</b></p>
+        <form id="fnew">
+          <label for="nfold">Tên thư mục trên Drive</label>
+          <input type="text" id="nfold" value="Sổ hành động - dữ liệu mã hóa" autocomplete="off">
+          <p class="hint">App tạo thư mục này ở Drive của bạn. Sau đó bạn có thể chuyển nó vào bất kỳ thư mục nào khác.</p>
+          <label for="npw1">Mật khẩu (ít nhất 10 ký tự)</label>
+          <input type="password" id="npw1" autocomplete="new-password">
+          <label for="npw2">Nhập lại mật khẩu</label>
+          <input type="password" id="npw2" autocomplete="new-password">
+          <p class="hint">Nên dùng một câu dài dễ nhớ, ví dụ ghép 4 từ không liên quan.</p>
+          <button type="submit" class="pri big" id="bnew">Tạo sổ</button>
+          <p id="st2m" class="err" role="alert"></p>
+        </form>
+      </li>
+      <li id="st3" hidden>
+        <p><b class="n">3</b><b>Lưu mã khôi phục</b></p>
+        <p>Đây là cách duy nhất để mở sổ nếu bạn quên mật khẩu. Hãy viết ra giấy hoặc lưu vào nơi an toàn, không để chung với mật khẩu.</p>
+        <p class="code" id="rcode"></p>
+        <div class="row"><button type="button" id="bcopyrc">Sao chép mã</button></div>
+        <label class="ck"><input type="checkbox" id="rcok"> Tôi đã lưu mã khôi phục ở nơi an toàn</label>
+        <button type="button" class="pri big" id="bfin" disabled>Vào sổ</button>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<div id="appv" hidden>
+<style>
+.top{padding-block:12px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.top h1{font-size:22px}
+.top .st{margin:0;color:var(--mut);font-size:15px}
+.top .st b{color:var(--ink)}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tb button{min-height:40px;font-size:15px}
+#sync{font-size:13px;font-weight:500;color:var(--mut);display:flex;gap:8px;align-items:center}
+#sync i{width:10px;height:10px;border-radius:50%;background:#1f9d55;display:inline-block}
+#sync[data-s=busy] i{background:var(--y)}#sync[data-s=local] i,#sync[data-s=auth] i,#sync[data-s=err] i,#sync[data-s=gone] i{background:var(--band)}
+#sync button{min-height:34px;font-size:13px;padding:0 10px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Sổ hành động</h1>
+  <p class="st"><span id="today"></span> · Chuỗi nhật ký <b id="streak">0</b> ngày · Đang treo <b id="npend">0</b> quyết định · <b id="nidea">0</b> ý tưởng</p>
+  <div class="tb">
+    <span id="sync" data-s="ok" aria-live="polite"><i></i><span id="synct">Đã lưu</span><button id="bauth" hidden>Kết nối lại</button></span>
+    <button id="bset">Cài đặt</button>
+    <button id="block">Khóa</button>
+  </div>
+</div></header>
+
+<div id="mainv">
+<style>
+.hero{background:var(--band);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero :focus-visible{outline-color:#fff}
+.lbl{font-size:15px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.phs{background:rgba(0,0,0,.2);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+#qt{font-size:clamp(26px,3.4vw,42px);line-height:1.2;font-weight:700;margin:.35em 0 .4em}
+#qa{font-size:17px;margin:0}
+#qa span{opacity:.85}
+#qp{background:rgba(0,0,0,.18);border-radius:12px;padding:12px 16px;margin:18px 0 0;max-width:62ch}
+.hero .row{margin-top:20px}
+.hero button{border-color:#fff;color:#fff}
+.hero .pri{background:#fff;color:#b83b1a;border-color:#fff}
+#art svg{width:100%;height:auto;display:block;max-height:360px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}#art{order:-1}#art svg{max-height:230px}}
+</style>
+<section class="band hero" aria-label="Câu nói hôm nay"><div class="wrap">
+  <div>
+    <div class="lbl"><span id="qlbl">Câu nói hôm nay</span><span class="tag" id="qtag" hidden>Quy tắc có con số</span><span class="phs" id="qph" hidden></span></div>
+    <p id="qt"></p>
+    <p id="qa"></p>
+    <p id="qp"></p>
+    <div class="row">
+      <button id="bprev">Hôm trước</button>
+      <button id="bnow" hidden>Về hôm nay</button>
+      <button id="brand">Câu khác</button>
+      <button id="bjot" class="pri">Ghi vào nhật ký</button>
+    </div>
+  </div>
+  <div id="art"></div>
+</div></section>
+
+<style>
+.go{border-bottom:1px solid var(--line);padding-block:20px}
+.go .wrap{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.go h2{font-size:20px;margin-right:8px}
+#b5{background:var(--band);border-color:var(--band);color:#fff}
+#b2{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tm{display:flex;align-items:baseline;gap:10px;margin-left:auto}
+#tmv{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+#tmu{color:var(--mut);font-size:15px}
+</style>
+<section class="band go" aria-label="Hẹn giờ"><div class="wrap">
+  <h2>Bắt đầu ngay</h2>
+  <button id="b5">Đếm 5 giây</button>
+  <button id="b2">Hẹn 2 phút</button>
+  <button id="bx">Dừng</button>
+  <div class="tm" aria-live="polite"><span id="tmv">0:00</span><span id="tmu">Bấm một nút rồi làm luôn</span></div>
+</div></section>
+
+<style>
+.main .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.main .wrap{grid-template-columns:minmax(0,1fr)}}
+.ed{background:var(--card);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.ed h2,.ls h2{font-size:24px;margin-bottom:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--band);min-height:44px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin:6px 0 0}
+.ck input{width:22px;height:22px;accent-color:var(--band);flex:none}
+.zone{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#c9c3bb 0 40%,var(--y) 40% 70%,var(--band) 70%);margin:8px 0 4px}
+.zone i{position:absolute;top:-5px;width:5px;height:24px;background:var(--ink);border-radius:3px;transform:translateX(-50%)}
+.zl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.big2{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
+#verd{font-weight:700;margin:8px 0 0}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cost textarea{min-height:84px}
+.cost label{margin:0 0 4px;font-size:14px;font-weight:700}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pchips .nw{border-style:dashed;border-color:var(--ink)}
+</style>
+<main class="band main"><div class="wrap">
+  <section class="ed" id="ed" aria-label="Viết">
+    <h2 id="edh">Viết mới</h2>
+    <div class="tabs" role="group" aria-label="Loại">
+      <button data-t="journal" aria-pressed="true">Nhật ký</button>
+      <button data-t="note" aria-pressed="false">Ghi chú</button>
+      <button data-t="decision" aria-pressed="false">Quyết định</button>
+      <button data-t="idea" aria-pressed="false">Ý tưởng</button>
+    </div>
+    <form id="fm">
+      <div class="two">
+        <div><label for="f-title" id="l-title">Tiêu đề</label><input type="text" id="f-title" autocomplete="off"></div>
+        <div><label for="f-date">Ngày</label><input type="date" id="f-date"></div>
+      </div>
+      <label for="f-body" id="l-body">Hôm nay mình đã bước bước nào? Điều gì làm mình do dự?</label>
+      <textarea id="f-body"></textarea>
+
+      <div data-for="journal">
+        <label for="f-step">Bước nhỏ nhất trong 24 giờ tới</label>
+        <input type="text" id="f-step" autocomplete="off" placeholder="Một việc làm được trong 2 phút để bắt đầu">
+        <label class="ck"><input type="checkbox" id="f-done"> Đã làm bước này</label>
+      </div>
+
+      <div data-for="note">
+        <label for="f-tags">Nhãn</label>
+        <input type="text" id="f-tags" autocomplete="off" placeholder="ví dụ: công việc, ý tưởng">
+      </div>
+
+      <div data-for="idea">
+        <label id="l-proj">Dự án</label>
+        <div class="chips pchips" id="pjpick" role="radiogroup" aria-labelledby="l-proj"></div>
+        <input type="text" id="f-proj" autocomplete="off" placeholder="Điền tên dự án mới" aria-label="Tên dự án mới" hidden style="margin-top:10px">
+        <p class="hint">Dự án đã lưu hiện sẵn ở đây, chỉ cần tích. Chọn Dự án mới để điền tên.</p>
+        <label for="f-istat">Trạng thái</label>
+        <select id="f-istat"><option value="new">Mới nảy ra</option><option value="try">Đang thử</option><option value="done">Đã làm</option><option value="drop">Tạm gác</option></select>
+      </div>
+
+      <div data-for="decision">
+        <label for="f-info">Mình đang có bao nhiêu % thông tin cần thiết? <span class="big2" id="f-infov">50%</span></label>
+        <input type="range" id="f-info" min="0" max="100" step="5" value="50">
+        <div class="zone"><i id="zi" style="left:50%"></i></div>
+        <div class="zl"><span>0</span><span>40% · vùng quyết · 70%</span><span>100</span></div>
+        <p id="verd"></p>
+        <label>Loại cửa</label>
+        <div class="two">
+          <label class="ck"><input type="radio" name="door" id="f-door2" value="2" checked> Cửa hai chiều (sai thì quay lại được)</label>
+          <label class="ck"><input type="radio" name="door" id="f-door1" value="1"> Cửa một chiều (khó đảo ngược)</label>
+        </div>
+        <label>Cái giá của việc không làm</label>
+        <div class="cost">
+          <div><label for="f-c6">Sau 6 tháng</label><textarea id="f-c6"></textarea></div>
+          <div><label for="f-c1">Sau 1 năm</label><textarea id="f-c1"></textarea></div>
+          <div><label for="f-c3">Sau 3 năm</label><textarea id="f-c3"></textarea></div>
+        </div>
+        <div class="two">
+          <div><label for="f-dl">Hạn chót suy nghĩ</label><input type="date" id="f-dl"><p class="hint" id="dlh">Đến hạn là quyết, đủ dữ kiện hay chưa.</p></div>
+          <div><label for="f-status">Trạng thái</label>
+            <select id="f-status"><option value="thinking">Đang nghĩ</option><option value="decided">Đã quyết</option><option value="done">Đã làm</option></select></div>
+        </div>
+        <label for="f-dstep">Bước 2 phút đầu tiên khi đã quyết</label>
+        <input type="text" id="f-dstep" autocomplete="off">
+      </div>
+
+      <p id="ferr" class="err" hidden></p>
+      <div class="act">
+        <button type="submit" class="save" id="bsave">Lưu</button>
+        <button type="button" id="bcancel">Viết mới</button>
+      </div>
+    </form>
+  </section>
+
+  <style>
+  .ls .row{gap:8px;margin:10px 0 4px}
+  .ls .row button{min-height:40px}
+  .ls .row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .pend{background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0 18px}
+  .pend h3{font-size:17px;margin-bottom:6px}
+  .pr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+  .pr:first-of-type{border-top:0}
+  .it{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:6px}
+  .it h3{font-size:18px}
+  .it h3 button{all:unset;cursor:pointer;font:inherit;font-weight:700}
+  .it h3 button:focus-visible{outline:3px solid var(--ink)}
+  .it p{margin:0}
+  .meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px}
+  .chip{font-weight:700;color:var(--ink)}
+  .ex{color:var(--mut);overflow-wrap:anywhere;white-space:pre-line}
+  .over{color:var(--band);font-weight:700}
+  .it .zone{height:8px;margin:4px 0}.it .zone i{height:16px;top:-4px}
+  .ia{display:flex;flex-wrap:wrap;gap:8px}
+  .ia button{min-height:36px;font-size:14px;padding:0 12px}
+  .grp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+  .grp h3{font-size:19px}.grp button{min-height:36px;font-size:14px;padding:0 12px}
+  .ist{background:var(--y);color:#151413;border-radius:99px;padding:0 8px;font-weight:700}
+  .empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut)}
+  </style>
+  <section class="ls" aria-label="Sổ của tôi">
+    <h2>Sổ của tôi</h2>
+    <input type="search" id="q" placeholder="Tìm trong sổ" aria-label="Tìm trong sổ">
+    <div class="row" id="fl" role="group" aria-label="Lọc">
+      <button data-f="all" aria-pressed="true">Tất cả</button>
+      <button data-f="journal" aria-pressed="false">Nhật ký</button>
+      <button data-f="note" aria-pressed="false">Ghi chú</button>
+      <button data-f="decision" aria-pressed="false">Quyết định</button>
+      <button data-f="idea" aria-pressed="false">Ý tưởng</button>
+    </div>
+    <div class="row" id="pj" role="group" aria-label="Lọc theo dự án" hidden></div>
+    <div class="pend" id="pend"></div>
+    <div id="list"></div>
+  </section>
+</div></main>
+
+<style>
+.lib{background:var(--card)}
+.lib h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+.lib>.wrap>p{color:var(--mut);margin:0 0 16px}
+.lib .row{gap:8px;margin-bottom:16px}
+.lib .row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.qc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.qc p{margin:0}
+.qc .t{font-weight:700;font-size:17px;line-height:1.35}
+.qc .a{color:var(--mut);font-size:14px}
+.qc button{margin-top:auto;align-self:flex-start;min-height:38px;font-size:14px}
+.qc .tag{align-self:flex-start}
+</style>
+<section class="band lib" aria-label="Thư viện câu nói"><div class="wrap">
+  <h2>Thư viện câu nói</h2>
+  <p id="libh">Bấm Xem để đưa một câu lên đầu trang.</p>
+  <div class="row" id="libf" role="group" aria-label="Lọc câu nói"></div>
+  <div class="qg" id="qg"></div>
+</div></section>
+</div>
+
+<style>
+.set .wrap{max-width:900px}
+.set h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.set h3{font-size:20px;margin:26px 0 8px}
+.stabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.stabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.box{background:var(--card);border-radius:14px;padding:16px;margin-top:12px}
+.li{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px}
+.li:first-child{border-top:0}
+.li p{margin:0}
+.li .ia{display:flex;flex-wrap:wrap;gap:8px}
+.li .ia button{min-height:36px;font-size:14px;padding:0 12px}
+.on{background:#1f9d55;color:#fff;border-radius:99px;padding:0 8px;font-size:13px;font-weight:700}
+#aipre{font-size:13px;min-height:180px}
+.warn{border-left:4px solid var(--band);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0}
+</style>
+<section class="band set" id="setv" hidden aria-label="Cài đặt"><div class="wrap">
+  <div class="row" style="justify-content:space-between"><h2>Cài đặt</h2><button id="bback">Quay lại sổ</button></div>
+  <div class="stabs" role="group" aria-label="Mục cài đặt">
+    <button data-s="dir" aria-pressed="true">Định hướng</button>
+    <button data-s="quo" aria-pressed="false">Câu nói</button>
+    <button data-s="sec" aria-pressed="false">Bảo mật</button>
+    <button data-s="dat" aria-pressed="false">Dữ liệu và Drive</button>
+  </div>
+
+  <div data-sp="dir">
+    <p>Mỗi giai đoạn có một định hướng. Khi giai đoạn đang áp dụng, câu nói mỗi ngày được chọn theo định hướng đó 2 trên 3 ngày.</p>
+    <label class="ck"><input type="checkbox" id="s-num"> Ưu tiên quy tắc có con số trong những ngày còn lại</label>
+    <h3>Các giai đoạn</h3>
+    <div id="phl"></div>
+    <div class="box">
+      <h3 id="phh" style="margin-top:0">Thêm giai đoạn</h3>
+      <label for="ph-name">Tên giai đoạn</label>
+      <input type="text" id="ph-name" autocomplete="off" placeholder="ví dụ: Quý 1/2027: quyết liệt chốt việc">
+      <div class="two">
+        <div><label for="ph-from">Từ ngày</label><input type="date" id="ph-from"></div>
+        <div><label for="ph-to">Đến ngày (không bắt buộc)</label><input type="date" id="ph-to"></div>
+      </div>
+      <label id="l-phtags">Định hướng</label>
+      <div class="chips" id="ph-tags" role="group" aria-labelledby="l-phtags"></div>
+      <label for="ph-note">Mô tả thêm (không bắt buộc)</label>
+      <textarea id="ph-note" placeholder="ví dụ: cần dứt khoát, cắt bớt việc thừa, dám nói không"></textarea>
+      <p class="hint">Mô tả này chỉ được gửi đi khi bạn tự bấm Tạo câu nói bằng AI.</p>
+      <p id="pherr" class="err" hidden></p>
+      <div class="act"><button class="save" id="bphsave">Lưu giai đoạn</button><button id="bphcancel">Hủy</button></div>
+    </div>
+  </div>
+
+  <div data-sp="quo" hidden>
+    <p id="qinfo"></p>
+    <p class="hint">Gói câu nói tự cập nhật mỗi khi bạn thay file quotes.json trong kho GitHub của app.</p>
+    <h3>Tạo câu nói bằng AI (tùy chọn)</h3>
+    <p>Dán Claude API key nếu muốn AI tìm thêm câu nói theo từng giai đoạn. Key được mã hóa cùng sổ. Khi tạo, app chỉ gửi tên, nhãn và mô tả của giai đoạn kèm danh sách câu đã có. Nhật ký, ghi chú, ý tưởng và quyết định không bao giờ được gửi đi.</p>
+    <div class="two">
+      <div><label for="s-aikey">Claude API key</label><input type="password" id="s-aikey" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></div>
+      <div><label for="s-aimodel">Mô hình</label><select id="s-aimodel"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (cân bằng)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (rẻ, nhanh)</option><option value="claude-opus-5-5">Claude Opus 5.5 (kỹ nhất)</option></select></div>
+    </div>
+    <div class="act"><button id="baisave">Lưu cài đặt AI</button></div>
+    <div class="box" id="aibox" hidden>
+      <p><b>Sẽ gửi đến Anthropic đúng nội dung dưới đây:</b></p>
+      <textarea id="aipre" readonly></textarea>
+      <div class="act"><button class="save" id="baisend">Gửi và tạo 10 câu</button><button id="baicancel">Hủy</button></div>
+      <p id="aimsg" aria-live="polite"></p>
+    </div>
+    <h3>Thêm câu nói của riêng bạn</h3>
+    <label for="cq-t">Câu nói</label><textarea id="cq-t" style="min-height:80px"></textarea>
+    <div class="two">
+      <div><label for="cq-a">Tác giả</label><input type="text" id="cq-a" autocomplete="off"></div>
+      <div><label for="cq-s">Nguồn (sách, bài nói…)</label><input type="text" id="cq-s" autocomplete="off"></div>
+    </div>
+    <label for="cq-p">Việc nhỏ hôm nay đi kèm</label><input type="text" id="cq-p" autocomplete="off">
+    <label id="l-cqtags">Nhãn</label><div class="chips" id="cq-tags" role="group" aria-labelledby="l-cqtags"></div>
+    <p id="cqerr" class="err" hidden></p>
+    <div class="act"><button class="save" id="bcq">Thêm câu nói</button></div>
+    <h3>Câu nói của bạn và câu do AI gợi ý</h3>
+    <div id="cql"></div>
+  </div>
+
+  <div data-sp="sec" hidden>
+    <p class="warn" id="rcwarn" hidden>Bạn vừa mở sổ bằng mã khôi phục. Hãy đặt mật khẩu mới và tạo mã khôi phục mới ngay.</p>
+    <h3>Face ID và vân tay</h3>
+    <p>Mỗi thiết bị cần được thêm một lần. Trên iPhone cần iOS 18 trở lên.</p>
+    <div id="pkl"></div>
+    <div class="two">
+      <div><label for="pk-name">Tên thiết bị</label><input type="text" id="pk-name" autocomplete="off"></div>
+    </div>
+    <div class="act"><button class="save" id="bpk">Thêm Face ID trên thiết bị này</button></div>
+    <p id="pkmsg" aria-live="polite"></p>
+    <h3>Đổi mật khẩu</h3>
+    <label for="np1">Mật khẩu mới (ít nhất 10 ký tự)</label><input type="password" id="np1" autocomplete="new-password">
+    <label for="np2">Nhập lại</label><input type="password" id="np2" autocomplete="new-password">
+    <label class="ck"><input type="checkbox" id="nrot"> Đổi luôn khóa mã hóa (khi nghi mật khẩu cũ đã bị lộ)</label>
+    <p class="hint">Đổi khóa thì mã khôi phục và Face ID cũ hết hiệu lực. App tạo mã khôi phục mới, bạn thêm lại Face ID trên từng thiết bị.</p>
+    <div class="act"><button class="save" id="bnp">Đổi mật khẩu</button></div>
+    <p id="npmsg" aria-live="polite"></p>
+    <h3>Mã khôi phục</h3>
+    <div class="act"><button id="brc">Tạo mã khôi phục mới</button></div>
+    <p class="code" id="rcshow" hidden></p>
+    <h3>Tự khóa</h3>
+    <label for="s-lock">Khóa sổ sau khi không dùng</label>
+    <select id="s-lock"><option value="1">1 phút</option><option value="5">5 phút</option><option value="15">15 phút</option><option value="30">30 phút</option></select>
+  </div>
+
+  <div data-sp="dat" hidden>
+    <h3 style="margin-top:6px">Google Drive</h3>
+    <p id="dinfo"></p>
+    <div class="act"><button class="save" id="bsyncnow">Đồng bộ ngay</button><button id="breauth">Kết nối lại Google</button></div>
+    <h3>Nhập dữ liệu từ sổ cũ</h3>
+    <p>Trong Sổ hành động cũ, bấm Xuất dữ liệu sang app riêng, rồi dán vào đây.</p>
+    <textarea id="imp" spellcheck="false" placeholder='{"app":"sohanhdong-export", ...}'></textarea>
+    <div class="act"><button class="save" id="bimp">Nhập dữ liệu</button></div>
+    <p id="impmsg" aria-live="polite"></p>
+    <h3>Sao lưu</h3>
+    <p>Google Drive tự giữ các phiên bản cũ của file sổ trong 30 ngày. Bạn có thể tải thêm một bản sao lưu đã mã hóa về máy.</p>
+    <div class="act"><button id="bbak">Tải bản sao lưu mã hóa</button></div>
+    <h3>Gỡ sổ khỏi thiết bị này</h3>
+    <p>Xóa bản đệm mã hóa trên máy này. Dữ liệu trên Drive vẫn còn nguyên.</p>
+    <div class="act"><button id="bforget">Gỡ khỏi thiết bị này</button></div>
+  </div>
+</div></section>
+</div>
+
+<style>
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px);z-index:9}
+#toast button{border-color:var(--bg);min-height:38px}
+</style>
+<div id="toast" hidden role="status"><span id="tmsg"></span><button id="tundo">Hoàn tác</button></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
