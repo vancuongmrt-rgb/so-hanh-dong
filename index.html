@@ -153,7 +153,7 @@ textarea{min-height:110px;resize:vertical}
 </style>
 <header class="band top"><div class="wrap">
   <h1>Sổ hành động</h1>
-  <p class="st"><span id="today"></span> · Chuỗi nhật ký <b id="streak">0</b> ngày · Đang treo <b id="npend">0</b> quyết định · <b id="nidea">0</b> ý tưởng</p>
+  <p class="st"><span id="today"></span> · Chuỗi nhật ký <b id="streak">0</b> ngày · Đang treo <b id="npend">0</b> quyết định · <b id="nissue">0</b> việc cần làm · <b id="nidea">0</b> ý tưởng</p>
   <div class="tb">
     <span id="sync" data-s="ok" aria-live="polite"><i></i><span id="synct">Đã lưu</span><button id="bauth" hidden>Kết nối lại</button></span>
     <button id="bset">Cài đặt</button>
@@ -242,6 +242,8 @@ input[type=range]{width:100%;accent-color:var(--band);min-height:44px}
       <button data-t="note" aria-pressed="false">Ghi chú</button>
       <button data-t="decision" aria-pressed="false">Quyết định</button>
       <button data-t="idea" aria-pressed="false">Ý tưởng</button>
+      <button data-t="issue" aria-pressed="false">Việc cần làm</button>
+      <button data-t="project" aria-pressed="false">Dự án</button>
     </div>
     <form id="fm">
       <div class="two">
@@ -262,11 +264,29 @@ input[type=range]{width:100%;accent-color:var(--band);min-height:44px}
         <input type="text" id="f-tags" autocomplete="off" placeholder="ví dụ: công việc, ý tưởng">
       </div>
 
-      <div data-for="idea">
+      <div data-for="idea issue decision note">
         <label id="l-proj">Dự án</label>
         <div class="chips pchips" id="pjpick" role="radiogroup" aria-labelledby="l-proj"></div>
         <input type="text" id="f-proj" autocomplete="off" placeholder="Điền tên dự án mới" aria-label="Tên dự án mới" hidden style="margin-top:10px">
         <p class="hint">Dự án đã lưu hiện sẵn ở đây, chỉ cần tích. Chọn Dự án mới để điền tên.</p>
+      </div>
+
+      <div data-for="issue">
+        <div class="two">
+          <div><label for="f-prio">Mức ưu tiên</label><select id="f-prio"><option value="1">Cao</option><option value="2">Vừa</option><option value="3">Thấp</option></select></div>
+          <div><label for="f-due">Hạn xử lý</label><input type="date" id="f-due"></div>
+        </div>
+        <label class="ck"><input type="checkbox" id="f-idone"> Đã xử lý xong</label>
+      </div>
+
+      <div data-for="project">
+        <div class="two">
+          <div><label for="f-pstat">Trạng thái dự án</label><select id="f-pstat"><option value="active">Đang chạy</option><option value="paused">Tạm dừng</option><option value="done">Đã xong</option></select></div>
+          <div><label for="f-pdue">Hạn hoàn thành (không bắt buộc)</label><input type="date" id="f-pdue"></div>
+        </div>
+      </div>
+
+      <div data-for="idea">
         <label for="f-istat">Trạng thái</label>
         <select id="f-istat"><option value="new">Mới nảy ra</option><option value="try">Đang thử</option><option value="done">Đã làm</option><option value="drop">Tạm gác</option></select>
       </div>
@@ -329,6 +349,22 @@ input[type=range]{width:100%;accent-color:var(--band);min-height:44px}
   .grp h3{font-size:19px}.grp button{min-height:36px;font-size:14px;padding:0 12px}
   .ist{background:var(--y);color:#151413;border-radius:99px;padding:0 8px;font-weight:700}
   .empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut)}
+  .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:6px}
+  .pcd{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:6px;border:1.5px solid transparent}
+  .pcd:hover{border-color:var(--line)}.pcd:focus-visible{outline:3px solid var(--ink)}
+  .pcd b{font-size:18px;line-height:1.25}
+  .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--band)}
+  .pnew{border:1.5px dashed var(--ink);background:none;place-content:center;text-align:center;font-weight:500;min-height:110px}
+  .ph{background:var(--card);border-radius:14px;padding:16px;margin:6px 0 10px;display:grid;gap:8px}
+  .ph h3{font-size:24px}.ph .ia{display:flex;flex-wrap:wrap;gap:8px}.ph .ia button{min-height:38px;font-size:14px;padding:0 12px}
+  .st-active{background:#1f9d55;color:#fff;border-radius:99px;padding:0 8px;font-weight:700}
+  .st-paused{background:var(--y);color:#151413;border-radius:99px;padding:0 8px;font-weight:700}
+  .st-done{background:var(--line);color:var(--ink);border-radius:99px;padding:0 8px;font-weight:700}
+  .p1{color:var(--band);font-weight:700}
+  .tdr{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)}.tdr:first-of-type{border-top:0}
+  .tdr input{width:22px;height:22px;margin-top:2px;accent-color:var(--band);flex:none}
+  .tdr button{all:unset;cursor:pointer;font-weight:500}.tdr button:focus-visible{outline:3px solid var(--ink)}
+  .tdr .meta{margin-top:2px}
   </style>
   <section class="ls" aria-label="Sổ của tôi">
     <h2>Sổ của tôi</h2>
@@ -339,8 +375,11 @@ input[type=range]{width:100%;accent-color:var(--band);min-height:44px}
       <button data-f="note" aria-pressed="false">Ghi chú</button>
       <button data-f="decision" aria-pressed="false">Quyết định</button>
       <button data-f="idea" aria-pressed="false">Ý tưởng</button>
+      <button data-f="issue" aria-pressed="false">Việc cần làm</button>
+      <button data-f="project" aria-pressed="false">Dự án</button>
     </div>
     <div class="row" id="pj" role="group" aria-label="Lọc theo dự án" hidden></div>
+    <div class="pend" id="todo"></div>
     <div class="pend" id="pend"></div>
     <div id="list"></div>
   </section>

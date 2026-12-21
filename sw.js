@@ -1,6 +1,6 @@
 // Service worker: chỉ lưu đệm mã nguồn của app để chạy ngoại tuyến.
 // Không bao giờ lưu dữ liệu của bạn hay bất cứ thứ gì từ Google, Anthropic.
-const C = 'shd-v1';
+const C = 'shd-v2';
 const SHELL = ['./', './index.html', './app.js', './config.js', './quotes.json', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './fonts/be-vietnam-pro-latin-400-normal.woff2', './fonts/be-vietnam-pro-latin-500-normal.woff2', './fonts/be-vietnam-pro-latin-700-normal.woff2',

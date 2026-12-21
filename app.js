@@ -505,11 +505,14 @@ function upInfo() {
 
 /* ================= Trình soạn ================= */
 let tab = 'journal', editId = null, psel = '';
-const BL = { journal: 'Hôm nay mình đã bước bước nào? Điều gì làm mình do dự?', note: 'Nội dung', decision: 'Đang cân nhắc điều gì? Có những phương án nào?', idea: 'Ý tưởng mới là gì? Có thể mang đến điều gì? Khung cách làm là gì?' };
-const TL = { journal: 'Tiêu đề (không bắt buộc)', note: 'Tiêu đề', decision: 'Quyết định cần đưa ra', idea: 'Ý tưởng (một dòng)' };
-const TN = { journal: 'Nhật ký', note: 'Ghi chú', decision: 'Quyết định', idea: 'Ý tưởng' };
+const BL = { journal: 'Hôm nay mình đã bước bước nào? Điều gì làm mình do dự?', note: 'Nội dung', decision: 'Đang cân nhắc điều gì? Có những phương án nào?', idea: 'Ý tưởng mới là gì? Có thể mang đến điều gì? Khung cách làm là gì?', issue: 'Mô tả vấn đề, nguyên nhân, hướng xử lý', project: 'Mục tiêu, hiện trạng, người liên quan, các mốc chính' };
+const TL = { journal: 'Tiêu đề (không bắt buộc)', note: 'Tiêu đề', decision: 'Quyết định cần đưa ra', idea: 'Ý tưởng (một dòng)', issue: 'Việc cần làm / vấn đề cần xử lý', project: 'Tên dự án' };
+const TN = { journal: 'Nhật ký', note: 'Ghi chú', decision: 'Quyết định', idea: 'Ý tưởng', issue: 'Việc cần làm', project: 'Dự án' };
+const PS = { active: 'Đang chạy', paused: 'Tạm dừng', done: 'Đã xong' }, PR = { 1: 'Ưu tiên cao', 2: 'Ưu tiên vừa', 3: 'Ưu tiên thấp' };
+const HASPJ = ['idea', 'issue', 'decision', 'note'];
 const IS = { new: 'Mới nảy ra', try: 'Đang thử', done: 'Đã làm', drop: 'Tạm gác' };
-const projList = () => [...new Set(live().filter(e => e.type === 'idea' && e.proj).map(e => e.proj))].sort((a, b) => a.localeCompare(b, 'vi'));
+const projEnt = n => live().find(e => e.type === 'project' && e.title === n);
+const projList = () => [...new Set(live().map(e => e.type === 'project' ? e.title : e.proj).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
 function renderPick() {
   const L = projList(); if (psel && psel !== '__new' && !L.includes(psel)) L.push(psel);
   $('#pjpick').innerHTML = [['', 'Không theo dự án'], ...L.map(p => [p, p]), ['__new', '+ Dự án mới']].map(([v, l]) => `<button type="button" role="radio" data-p="${esc(v)}" aria-checked="${v === psel}"${v === '__new' ? ' class="nw"' : ''}>${esc(l)}</button>`).join('');
@@ -518,21 +521,23 @@ function renderPick() {
 $('#pjpick').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; psel = b.dataset.p; renderPick(); if (psel === '__new') $('#f-proj').focus(); };
 function setTab(t) {
   tab = t; $$('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
-  $$('[data-for]').forEach(d => { d.hidden = d.dataset.for !== t; });
+  $$('[data-for]').forEach(d => { d.hidden = !d.dataset.for.split(' ').includes(t); });
   $('#l-body').textContent = BL[t]; $('#l-title').textContent = TL[t];
   if (t === 'decision' && !$('#f-dl').value) $('#f-dl').value = ymd(addD(today(), 3));
   upInfo();
 }
 $('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.t); };
-const F = ['f-title', 'f-date', 'f-body', 'f-step', 'f-tags', 'f-info', 'f-c6', 'f-c1', 'f-c3', 'f-dl', 'f-status', 'f-dstep', 'f-proj', 'f-istat'];
-function readForm() { const o = {}; F.forEach(i => { o[i] = $('#' + i).value; }); o['f-done'] = $('#f-done').checked; o.door = $('#f-door1').checked ? 1 : 2; o.psel = psel; return o; }
+const F = ['f-title', 'f-date', 'f-body', 'f-step', 'f-tags', 'f-info', 'f-c6', 'f-c1', 'f-c3', 'f-dl', 'f-status', 'f-dstep', 'f-proj', 'f-istat', 'f-prio', 'f-due', 'f-pstat', 'f-pdue'];
+function readForm() { const o = {}; F.forEach(i => { o[i] = $('#' + i).value; }); o['f-done'] = $('#f-done').checked; o['f-idone'] = $('#f-idone').checked; o.door = $('#f-door1').checked ? 1 : 2; o.psel = psel; return o; }
 function fillForm(o) {
   F.forEach(i => { $('#' + i).value = o[i] ?? ''; });
-  $('#f-done').checked = !!o['f-done']; $('#f-door1').checked = o.door == 1; $('#f-door2').checked = o.door != 1;
+  $('#f-done').checked = !!o['f-done']; $('#f-idone').checked = !!o['f-idone']; $('#f-door1').checked = o.door == 1; $('#f-door2').checked = o.door != 1;
   if (!$('#f-date').value) $('#f-date').value = ymd(today());
   if (!$('#f-info').value) $('#f-info').value = 50;
   if (!$('#f-status').value) $('#f-status').value = 'thinking';
   if (!$('#f-istat').value) $('#f-istat').value = 'new';
+  if (!$('#f-prio').value) $('#f-prio').value = '2';
+  if (!$('#f-pstat').value) $('#f-pstat').value = 'active';
   psel = o.psel ?? ''; renderPick();
 }
 function resetForm() { editId = null; fillForm({}); $('#edh').textContent = 'Viết mới'; $('#bsave').textContent = 'Lưu'; $('#ferr').hidden = true; setTab(tab); }
@@ -541,23 +546,31 @@ const ferr = (m, f) => { $('#ferr').textContent = m; $('#ferr').hidden = false; 
 function toEntry(o) {
   return { type: tab, title: o['f-title'].trim(), date: o['f-date'] || ymd(today()), body: o['f-body'].trim(), step: o['f-step'].trim(), done: o['f-done'], tags: o['f-tags'].trim(),
     info: +o['f-info'], door: o.door, c6: o['f-c6'].trim(), c1: o['f-c1'].trim(), c3: o['f-c3'].trim(), deadline: o['f-dl'], status: o['f-status'] || 'thinking', dstep: o['f-dstep'].trim(),
-    proj: o.psel === '__new' ? o['f-proj'].trim().replace(/\s+/g, ' ') : o.psel, istat: o['f-istat'] || 'new' };
+    proj: !HASPJ.includes(tab) ? '' : o.psel === '__new' ? o['f-proj'].trim().replace(/\s+/g, ' ') : o.psel, istat: o['f-istat'] || 'new',
+    prio: +o['f-prio'] || 2, due: o['f-due'], idone: !!o['f-idone'], pstat: o['f-pstat'] || 'active', pdue: o['f-pdue'] };
 }
 $('#fm').addEventListener('submit', async e => {
   e.preventDefault(); if (!V) return;
   const v = toEntry(readForm());
   if (tab === 'decision' && !v.title) return ferr('Hãy đặt tên cho quyết định.', '#f-title');
-  if (tab === 'idea' && psel === '__new') { if (!v.proj) return ferr('Điền tên dự án mới, hoặc tích một dự án đã có.', '#f-proj'); const same = projList().find(p => p.toLowerCase() === v.proj.toLowerCase()); if (same) v.proj = same; }
+  if (HASPJ.includes(tab) && psel === '__new') { if (!v.proj) return ferr('Điền tên dự án mới, hoặc tích một dự án đã có.', '#f-proj'); const same = projList().find(p => p.toLowerCase() === v.proj.toLowerCase()); if (same) v.proj = same; }
+  if (tab === 'project') { v.title = v.title.replace(/\s+/g, ' '); if (!v.title) return ferr('Đặt tên cho dự án.', '#f-title'); const dup = live().find(e => e.type === 'project' && e.id !== editId && e.title.toLowerCase() === v.title.toLowerCase()); if (dup) return ferr('Đã có dự án tên này. Mở dự án đó để sửa.', '#f-title'); }
+  if (tab === 'issue' && !v.title) return ferr('Ghi việc cần làm trong một dòng.', '#f-title');
   if (tab === 'idea' && !v.title && !v.body) return ferr('Viết ý tưởng của bạn.', '#f-title');
   if (tab !== 'decision' && tab !== 'idea' && !v.title && !v.body && !v.step) return ferr('Viết ít nhất một dòng.', '#f-body');
   if (tab === 'journal' && !v.title) v.title = 'Nhật ký ' + dmy(v.date);
   const old = editId && getE(editId), now = Date.now();
+  if (tab === 'project') {
+    const prev = old ? old.title : projList().find(p => p.toLowerCase() === v.title.toLowerCase());
+    if (prev && prev !== v.title) live().filter(e => e.type !== 'project' && e.proj === prev).forEach(e => { V.entries[e.id] = { ...e, proj: v.title, updated: now }; });
+    if (pjFocus && pjFocus === prev) pjFocus = v.title;
+  }
   await putE({ ...v, id: old ? old.id : uid('e'), created: old ? old.created : now, updated: now });
   toast(old ? 'Đã cập nhật.' : 'Đã lưu vào sổ.'); V.draft = null; resetForm();
 });
 function edit(id) {
   const x = getE(id); if (!x) return; editId = id; tab = x.type;
-  fillForm({ 'f-title': x.title, 'f-date': x.date, 'f-body': x.body, 'f-step': x.step, 'f-done': x.done, 'f-tags': x.tags, 'f-info': x.info ?? 50, door: x.door, 'f-c6': x.c6, 'f-c1': x.c1, 'f-c3': x.c3, 'f-dl': x.deadline, 'f-status': x.status, 'f-dstep': x.dstep, 'f-proj': '', psel: x.proj || '', 'f-istat': x.istat });
+  fillForm({ 'f-title': x.title, 'f-date': x.date, 'f-body': x.body, 'f-step': x.step, 'f-done': x.done, 'f-tags': x.tags, 'f-info': x.info ?? 50, door: x.door, 'f-c6': x.c6, 'f-c1': x.c1, 'f-c3': x.c3, 'f-dl': x.deadline, 'f-status': x.status, 'f-dstep': x.dstep, 'f-proj': '', psel: x.proj || '', 'f-istat': x.istat, 'f-prio': x.prio || 2, 'f-due': x.due, 'f-idone': x.idone, 'f-pstat': x.pstat || 'active', 'f-pdue': x.pdue });
   setTab(x.type); $('#edh').textContent = 'Sửa ' + TN[x.type].toLowerCase(); $('#bsave').textContent = 'Cập nhật';
   $('#ed').scrollIntoView({ behavior: 'smooth' }); $('#f-title').focus({ preventScroll: true });
 }
@@ -568,7 +581,7 @@ $('#bjot').onclick = () => {
 };
 
 /* ================= Danh sách ================= */
-let pjf = '*', filt = 'all', qs = '', lastDel = null, tT = null;
+let pjFocus = null, pjf = '*', filt = 'all', qs = '', lastDel = null, tT = null;
 function toast(m, undo) { $('#tmsg').textContent = m; $('#tundo').hidden = !undo; $('#toast').hidden = false; clearTimeout(tT); tT = setTimeout(() => { $('#toast').hidden = true; lastDel = null; }, 6000); }
 $('#tundo').onclick = async () => { if (lastDel && V) { await putE({ ...lastDel, updated: Date.now() }); lastDel = null; $('#toast').hidden = true; } };
 const zoneHtml = p => `<div class="zone" aria-hidden="true"><i style="left:${+p || 0}%"></i></div>`;
@@ -584,6 +597,9 @@ function itemHtml(e) {
   if (e.type === 'journal' && e.step) x = `<label class="ck" style="margin:0"><input type="checkbox" data-done="${esc(e.id)}" ${e.done ? 'checked' : ''}> ${esc(e.step)}</label>`;
   if (e.type === 'idea') x = `<p class="meta"><span class="ist">${esc(IS[e.istat] || IS.new)}</span><span>${e.proj ? 'Dự án: ' + esc(e.proj) : 'Không theo dự án'}</span></p>`;
   if (e.type === 'note' && e.tags) x = `<p class="meta">${esc(e.tags)}</p>`;
+  if (e.type === 'issue') { const [dt, od] = e.idone ? ['', 0] : dueText(e.due); x = `<label class="ck" style="margin:0"><input type="checkbox" data-idone="${esc(e.id)}" ${e.idone ? 'checked' : ''}> ${e.idone ? 'Đã xử lý' : 'Đánh dấu đã xử lý'}</label><p class="meta"><span class="${e.prio == 1 ? 'p1' : ''}">${esc(PR[e.prio] || PR[2])}</span>${dt ? `<span class="${od ? 'over' : ''}">${esc(dt)}</span>` : ''}</p>`; }
+  if (e.type === 'project') { const s = projStats(e.title); x = `<p class="meta"><span class="st-${esc(e.pstat || 'active')}">${esc(PS[e.pstat] || PS.active)}</span>${e.pdue ? `<span>Hạn ${esc(dmy(e.pdue))}</span>` : ''}<span>${s.open} việc mở · ${s.dec} quyết định treo · ${s.idea} ý tưởng</span></p>`; }
+  if (e.proj && e.type !== 'idea' && e.type !== 'project') x += `<p class="meta"><span>Dự án: ${esc(e.proj)}</span></p>`;
   const body = e.body ? `<p class="ex">${esc(e.body.length > 220 ? e.body.slice(0, 220) + '…' : e.body)}</p>` : '';
   return `<article class="it"><p class="meta"><span class="chip">${esc(TN[e.type] || '')}</span><span>${esc(dmy(e.date))}</span></p><h3><button data-ed="${esc(e.id)}">${esc(e.title || '(không tiêu đề)')}</button></h3>${body}${x}<div class="ia"><button data-ed="${esc(e.id)}">Sửa</button><button data-del="${esc(e.id)}">Xóa</button></div></article>`;
 }
@@ -598,6 +614,9 @@ function renderList() {
   const pend = live().filter(e => e.type === 'decision' && e.status === 'thinking').sort((a, b) => (a.deadline || '9').localeCompare(b.deadline || '9'));
   $('#npend').textContent = pend.length;
   $('#pend').innerHTML = '<h3>Quyết định đang treo</h3>' + (pend.length ? pend.map(e => { const [t, o] = dlText(e.deadline); return `<div class="pr" data-ed="${esc(e.id)}" tabindex="0" role="button"><span><b>${esc(e.title)}</b> · ${esc(e.info ?? 50)}%</span><span class="${o ? 'over' : ''}">${esc(t)}</span></div>`; }).join('') : '<p class="ex" style="margin:0">Không có quyết định nào đang treo.</p>');
+  const todo = live().filter(e => e.type === 'issue' && !e.idone).sort((a, b) => (a.prio || 2) - (b.prio || 2) || (a.due || '9').localeCompare(b.due || '9'));
+  $('#nissue').textContent = todo.length;
+  $('#todo').innerHTML = '<h3>Việc cần làm</h3>' + (todo.length ? todo.slice(0, 8).map(e => { const [t, o] = dueText(e.due); return `<div class="tdr"><input type="checkbox" data-idone="${esc(e.id)}" aria-label="Đã xử lý ${esc(e.title)}"><div><button data-ed="${esc(e.id)}">${esc(e.title)}</button><p class="meta"><span class="${e.prio == 1 ? 'p1' : ''}">${esc(PR[e.prio] || PR[2])}</span>${e.proj ? `<span>${esc(e.proj)}</span>` : ''}${t ? `<span class="${o ? 'over' : ''}">${esc(t)}</span>` : ''}</p></div></div>`; }).join('') + (todo.length > 8 ? `<p class="meta">và ${todo.length - 8} việc khác, xem ở bộ lọc Việc cần làm</p>` : '') : '<p class="ex" style="margin:0">Không có việc nào đang chờ.</p>');
   const ideas = live().filter(e => e.type === 'idea'); $('#nidea').textContent = ideas.length;
   const cnt = {}; ideas.forEach(e => { const k = e.proj || ''; cnt[k] = (cnt[k] || 0) + 1; });
   const pjs = Object.keys(cnt).filter(Boolean).sort((a, b) => a.localeCompare(b, 'vi'));
@@ -605,6 +624,7 @@ function renderList() {
   if (pjf !== '*' && !(pjf in cnt)) pjf = '*';
   $('#pj').hidden = filt !== 'idea';
   if (filt === 'idea') $('#pj').innerHTML = [['*', 'Tất cả dự án', ideas.length], ...pjs.map(p => [p, p, cnt[p]]), ...(cnt[''] ? [['', 'Không theo dự án', cnt['']]] : [])].map(([v, l, n]) => `<button data-pj="${esc(v)}" aria-pressed="${v === pjf}">${esc(l)} · ${n}</button>`).join('');
+  if (filt === 'project') { renderProjects(); return; }
   const r = rows();
   if (filt === 'idea' && r.length) {
     const keys = [...new Set(r.map(e => e.proj || ''))].sort((a, b) => a === '' ? 1 : b === '' ? -1 : a.localeCompare(b, 'vi'));
@@ -614,17 +634,58 @@ function renderList() {
   $('#list').innerHTML = r.length ? r.map(itemHtml).join('') : `<div class="empty">${live().length ? 'Không có mục nào khớp.' : filt === 'idea' ? 'Chưa có ý tưởng nào. Mở thẻ Ý tưởng để ghi ý đầu tiên.' : 'Sổ còn trống. Viết dòng đầu tiên: hôm nay bạn đã bước bước nào? Hoặc mở một thẻ Quyết định cho việc đang treo.'}</div>`;
 }
 $('#q').addEventListener('input', e => { qs = e.target.value; renderList(); });
-$('#fl').onclick = e => { const b = e.target.closest('button'); if (!b) return; filt = b.dataset.f; pjf = '*'; $$('#fl button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderList(); };
+$('#fl').onclick = e => { const b = e.target.closest('button'); if (!b) return; filt = b.dataset.f; pjf = '*'; pjFocus = null; $$('#fl button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderList(); };
 $('#pj').onclick = e => { const b = e.target.closest('[data-pj]'); if (!b) return; pjf = b.dataset.pj; renderList(); };
 const LS = document.querySelector('.ls');
 LS.addEventListener('click', e => {
-  const ni = e.target.closest('[data-newidea]'); if (ni) { if (editId) resetForm(); setTab('idea'); psel = ni.dataset.newidea; renderPick(); $('#ed').scrollIntoView({ behavior: 'smooth' }); $('#f-title').focus({ preventScroll: true }); return; }
+  const ni = e.target.closest('[data-newidea]'); if (ni) { newIn('idea', ni.dataset.newidea); return; }
+  const nn = e.target.closest('[data-newin]'); if (nn) { const [t, ...p] = nn.dataset.newin.split('|'); newIn(t, p.join('|')); return; }
+  const po = e.target.closest('[data-pjopen]'); if (po) { pjFocus = po.dataset.pjopen; renderList(); $('.ls').scrollIntoView({ behavior: 'smooth' }); return; }
+  if (e.target.closest('[data-pjback]')) { pjFocus = null; renderList(); return; }
+  const pm = e.target.closest('[data-pjmk]'); if (pm) { if (editId) resetForm(); setTab('project'); $('#f-title').value = pm.dataset.pjmk; $('#ed').scrollIntoView({ behavior: 'smooth' }); $('#f-body').focus({ preventScroll: true }); return; }
+  if (e.target.closest('[data-pjnew]')) { if (editId) resetForm(); setTab('project'); $('#ed').scrollIntoView({ behavior: 'smooth' }); $('#f-title').focus({ preventScroll: true }); return; }
   const d = e.target.closest('[data-del]'), ed = e.target.closest('[data-ed]');
   if (d && V) { const x = getE(d.dataset.del); if (!x) return; if (editId === x.id) resetForm(); lastDel = delE(x.id); toast('Đã xóa “' + (x.title || 'mục') + '”.', 1); return; }
   if (ed) edit(ed.dataset.ed);
 });
 LS.addEventListener('keydown', e => { const p = e.target.closest('.pr'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); edit(p.dataset.ed); } });
-LS.addEventListener('change', e => { const c = e.target.closest('[data-done]'); if (!c || !V) return; const x = getE(c.dataset.done); if (x) putE({ ...x, done: c.checked, updated: Date.now() }); });
+LS.addEventListener('change', e => {
+  if (!V) return;
+  const c = e.target.closest('[data-done]'); if (c) { const x = getE(c.dataset.done); if (x) putE({ ...x, done: c.checked, updated: Date.now() }); return; }
+  const d = e.target.closest('[data-idone]'); if (d) { const x = getE(d.dataset.idone); if (x) { putE({ ...x, idone: d.checked, updated: Date.now() }); if (d.checked) toast('Đã xử lý: ' + x.title); } }
+});
+function newIn(t, proj) { if (editId) resetForm(); setTab(t); psel = proj || ''; renderPick(); $('#ed').scrollIntoView({ behavior: 'smooth' }); $('#f-title').focus({ preventScroll: true }); }
+const dueText = s => { if (!s) return ['', 0]; const n = ddiff(pymd(s), today()); return n > 1 ? ['Còn ' + n + ' ngày', 0] : n === 1 ? ['Hạn ngày mai', 0] : n === 0 ? ['Hạn hôm nay', 1] : ['Quá hạn ' + (-n) + ' ngày', 1]; };
+function projStats(name) {
+  const it = live().filter(e => e.type !== 'project' && e.proj === name), is = it.filter(e => e.type === 'issue');
+  return { items: it, open: is.filter(e => !e.idone).length, done: is.filter(e => e.idone).length, total: is.length, dec: it.filter(e => e.type === 'decision' && e.status === 'thinking').length, idea: it.filter(e => e.type === 'idea').length,
+    over: is.filter(e => !e.idone && e.due && e.due < ymd(today())).length };
+}
+function renderProjects() {
+  const names = projList(), q = qs.toLowerCase();
+  if (pjFocus && names.includes(pjFocus)) {
+    const n = pjFocus, p = projEnt(n), s = projStats(n);
+    const grp = (t, l, L) => L.length ? `<div class="grp"><h3>${l} · ${L.length}</h3><button data-newin="${t}|${esc(n)}">Thêm</button></div>` + L.map(itemHtml).join('') : '';
+    const by = t => s.items.filter(e => e.type === t);
+    const iss = by('issue').sort((a, b) => (a.idone ? 1 : 0) - (b.idone ? 1 : 0) || (a.prio || 2) - (b.prio || 2) || (a.due || '9').localeCompare(b.due || '9'));
+    $('#list').innerHTML = `<div class="ph"><div class="ia"><button data-pjback="1">Tất cả dự án</button></div><h3>${esc(n)}</h3>
+      <p class="meta">${p ? `<span class="st-${esc(p.pstat || 'active')}">${esc(PS[p.pstat] || PS.active)}</span>` : ''}${p && p.pdue ? `<span>Hạn ${esc(dmy(p.pdue))}</span>` : ''}<span>${s.done}/${s.total} việc đã xử lý</span>${s.over ? `<span class="over">${s.over} việc quá hạn</span>` : ''}</p>
+      ${s.total ? `<div class="bar"><i style="width:${Math.round(100 * s.done / s.total)}%"></i></div>` : ''}
+      ${p && p.body ? `<p class="ex">${esc(p.body)}</p>` : ''}
+      <div class="ia">${p ? `<button data-ed="${esc(p.id)}">Sửa tổng quan</button>` : `<button data-pjmk="${esc(n)}">Tạo tổng quan dự án</button>`}<button data-newin="issue|${esc(n)}">Thêm việc cần làm</button><button data-newin="decision|${esc(n)}">Thêm quyết định</button><button data-newin="idea|${esc(n)}">Thêm ý tưởng</button><button data-newin="note|${esc(n)}">Thêm ghi chú</button></div></div>` +
+      (grp('issue', 'Việc cần làm', iss) + grp('decision', 'Quyết định', by('decision')) + grp('idea', 'Ý tưởng', by('idea')) + grp('note', 'Ghi chú', by('note')) || '<div class="empty">Dự án chưa có mục nào. Thêm việc cần làm đầu tiên bằng nút ở trên.</div>');
+    return;
+  }
+  pjFocus = null;
+  const ord = { active: 0, paused: 1, done: 2 };
+  const L = names.filter(n => !q || n.toLowerCase().includes(q)).map(n => ({ n, p: projEnt(n), s: projStats(n) }))
+    .sort((a, b) => (ord[a.p?.pstat || 'active'] - ord[b.p?.pstat || 'active']) || (a.p?.pdue || '9').localeCompare(b.p?.pdue || '9') || a.n.localeCompare(b.n, 'vi'));
+  $('#list').innerHTML = `<div class="pcs">` + L.map(({ n, p, s }) => `<button class="pcd" data-pjopen="${esc(n)}"><b>${esc(n)}</b>
+    <span class="meta">${p ? `<span class="st-${esc(p.pstat || 'active')}">${esc(PS[p.pstat] || PS.active)}</span>` : '<span>Chưa có tổng quan</span>'}${p && p.pdue ? `<span>Hạn ${esc(dmy(p.pdue))}</span>` : ''}</span>
+    ${s.total ? `<span class="bar"><i style="width:${Math.round(100 * s.done / s.total)}%"></i></span>` : ''}
+    <span class="meta"><span>${s.open} việc mở</span>${s.over ? `<span class="over">${s.over} quá hạn</span>` : ''}<span>${s.dec} quyết định treo</span><span>${s.idea} ý tưởng</span></span></button>`).join('') +
+    `<button class="pcd pnew" data-pjnew="1">+ Dự án mới</button></div>`;
+}
 
 /* ================= Cài đặt ================= */
 const touchS = () => { V.settings.updated = Date.now(); return saveLocal(); };
